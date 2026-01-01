@@ -8,12 +8,12 @@ Created on Thu Jan  1 09:59:55 2026
 Problem Tanımı: Bir sayı kümesini toplamları birbirine yakın olacak
 şekilde 2 alt kümeye bölmek
 """
-import numpy as np
+
 from qiskit_optimization import QuadraticProgram
 from qiskit_optimization.converters import QuadraticProgramToQubo
 from qiskit_optimization.algorithms import MinimumEigenOptimizer
 from qiskit_optimization.minimum_eigensolvers import SamplingVQE, NumPyMinimumEigensolver
-from qiskit_optimization.optimizers import SPSA, COBYLA
+from qiskit_optimization.optimizers import COBYLA
 from qiskit.primitives import StatevectorSampler
 from qiskit.circuit.library import n_local
 
@@ -50,8 +50,9 @@ exact_result = exact.solve(qubo)
 print("Exact: ",exact_result.prettyprint())
 
 
-optimizer = COBYLA(maxiter=50)
-ry = n_local(qubitOp.num_qubits, "ry", "cz", reps=5, entanglement="linear")
+optimizer = COBYLA(maxiter=100)
+ry = n_local(qubitOp.num_qubits, "ry", "cz", reps=10, entanglement="linear")
+
 vqe = SamplingVQE(sampler=StatevectorSampler(), ansatz=ry, optimizer=optimizer)
 
 vqe_optimizer = MinimumEigenOptimizer(vqe)
