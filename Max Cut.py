@@ -37,12 +37,10 @@ draw_graph(G, colors, pos)
 
 linear = {}
 quadratic = {}
-w = np.zeros([n, n])
 for i in range(n):
     for j in range(n):
         temp = G.get_edge_data(i, j, default=0)
         if temp != 0:
-            w[i, j] = temp["weight"]
             linear[f"x{i}"] = linear.get(f"x{i}", 0) + 1 / 2
             linear[f"x{j}"] = linear.get(f"x{j}", 0) + 1 / 2
             quadratic[(f"x{i}", f"x{j}")] = quadratic.get((f"x{i}", f"x{j}"), 0) - 1
